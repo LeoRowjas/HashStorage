@@ -24,7 +24,7 @@ export const useSelection = () => useContext(Selection)!;
 const short = (value: string) => value.slice(0, 6) + "…" + value.slice(-4);
 
 export function WalletButton() {
-  const { address, chainId } = useAccount();
+  const { address, chainId, connector: activeWallet } = useAccount();
   const { connectAsync, connectors, isPending } = useConnect();
   const { disconnect } = useDisconnect();
   const { switchChainAsync, isPending: switching } = useSwitchChain();
@@ -63,13 +63,18 @@ export function WalletButton() {
         title={address && !wrongChain ? "Отключить кошелёк" : undefined}
       >
         <Wallet size={18} />
-        {isPending || switching
-          ? "Подключение…"
-          : wrongChain
-            ? "Перейти в Hardhat"
-            : address
-              ? short(address)
-              : "Подключить кошелёк"}
+        {isPending || switching ? (
+          "Подключение…"
+        ) : wrongChain ? (
+          "Перейти в Hardhat"
+        ) : address ? (
+          <span className="account">
+            {activeWallet?.name}
+            <span>{short(address)}</span>
+          </span>
+        ) : (
+          "Подключить кошелёк"
+        )}
         {address && !wrongChain && <LogOut size={15} />}
       </button>
       {error && (
@@ -122,7 +127,7 @@ function Frame({ children }: { children: ReactNode }) {
           </nav>
           <div className="chain">
             <i className={online ? "online" : ""} />
-            Hardhat
+            Сеть {network.name}
           </div>
           <WalletButton />
         </div>

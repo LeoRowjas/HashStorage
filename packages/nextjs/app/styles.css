@@ -111,6 +111,7 @@ nav a:hover {
   color: var(--ink);
 }
 .chain {
+  white-space: nowrap;
   font-size: 14px;
   gap: 9px;
 }
@@ -123,6 +124,15 @@ nav a:hover {
 .chain .online {
   background: #2e9f62;
   box-shadow: 0 0 0 4px #e0f6e8;
+}
+.account {
+  display: grid;
+  text-align: left;
+  line-height: 1.25;
+}
+.account span {
+  font: 12px/1.35 monospace;
+  color: #cdf0da;
 }
 .wallet {
   position: relative;
