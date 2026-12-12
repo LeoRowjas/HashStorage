@@ -25,6 +25,12 @@ test("registers only after approval and distinguishes content from file names", 
   await text("Хеш не найден").waitFor();
   await text("Зарегистрировать хеш").click();
   await page.locator("header .primary").click();
+  await page.locator("header .account").waitFor();
+  await text("Сеть Hardhat").waitFor();
+  await page.evaluate(() => (window.unauthorized = true));
+  await text("Зарегистрировать хеш").click();
+  await page.getByText(/Кошелёк не разрешил операцию/).waitFor();
+  await page.evaluate(() => (window.unauthorized = false));
   await page.evaluate(() => (window.rejectSignature = true));
   await text("Зарегистрировать хеш").click();
   await text("Подпись отклонена. Транзакция не отправлена.").waitFor();

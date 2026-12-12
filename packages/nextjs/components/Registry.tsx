@@ -13,7 +13,7 @@ import {
   SearchX,
 } from "lucide-react";
 import { useAccount, usePublicClient } from "wagmi";
-import { BaseError, Hex, parseEventLogs, zeroAddress } from "viem";
+import { BaseError, Hex, parseEventLogs, UnauthorizedProviderError, zeroAddress } from "viem";
 import {
   useDeployedContractInfo,
   useScaffoldReadContract,
@@ -83,14 +83,18 @@ function Result({ mode, digest }: { mode: Mode; digest: Hex }) {
       await refetch();
     } catch (e) {
       const message = e instanceof BaseError ? e.message : String(e);
+      const unauthorized =
+        e instanceof BaseError && e.walk((cause) => cause instanceof UnauthorizedProviderError);
       setError(
         submitted
           ? "Нет подтверждения. Проверьте статус в кошельке перед повторной отправкой."
           : /rejected|denied|4001/i.test(message)
             ? "Подпись отклонена. Транзакция не отправлена."
-            : /insufficient funds/i.test(message)
-              ? "Недостаточно тестовых ETH для оплаты газа."
-              : "Не удалось отправить транзакцию. Проверьте сеть и баланс кошелька.",
+            : unauthorized || /not been authorized|unauthorized/i.test(message)
+              ? "Кошелёк не разрешил операцию. Отключите его и подключите заново в сети Hardhat."
+              : /insufficient funds/i.test(message)
+                ? "Недостаточно тестовых ETH для оплаты газа."
+                : "Не удалось отправить транзакцию. Проверьте сеть и баланс кошелька.",
       );
       setStep("idle");
       void refetch();

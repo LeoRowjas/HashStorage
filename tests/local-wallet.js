@@ -20,6 +20,12 @@
         return [(await rpc("eth_accounts"))[1]];
       }
       if (method === "eth_sendTransaction") {
+        if (window.unauthorized) {
+          throw Object.assign(
+            new Error("The requested account and/or method has not been authorized by the user."),
+            { code: 4100 },
+          );
+        }
         if (window.rejectSignature) {
           throw Object.assign(new Error("User rejected request"), { code: 4001 });
         }
