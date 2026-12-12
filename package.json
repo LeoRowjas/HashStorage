@@ -1,0 +1,12 @@
+{
+  "name": "hash-storage",
+  "private": true,
+  "engines": { "node": ">=22.12.0" },
+  "workspaces": ["packages/*"],
+  "scripts": {
+    "chain": "npm run chain -w @se-2/hardhat",
+    "deploy": "npm run deploy -w @se-2/hardhat",
+    "test": "npm test -w @se-2/hardhat",
+    "compile": "npm run compile -w @se-2/hardhat"
+  }
+}
