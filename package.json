@@ -1,12 +1,20 @@
 {
   "name": "hash-storage",
   "private": true,
-  "engines": { "node": ">=22.12.0" },
-  "workspaces": ["packages/*"],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "packages/*"
+  ],
   "scripts": {
     "chain": "npm run chain -w @se-2/hardhat",
     "deploy": "npm run deploy -w @se-2/hardhat",
     "test": "npm test -w @se-2/hardhat",
-    "compile": "npm run compile -w @se-2/hardhat"
+    "compile": "npm run compile -w @se-2/hardhat",
+    "start": "npm run dev -w @se-2/nextjs",
+    "build": "npm run build -w @se-2/nextjs",
+    "check-types": "npm run check-types -w @se-2/nextjs",
+    "fund": "node packages/hardhat/scripts/fund.js"
   }
 }
