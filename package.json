@@ -15,6 +15,11 @@
     "start": "npm run dev -w @se-2/nextjs",
     "build": "npm run build -w @se-2/nextjs",
     "check-types": "npm run check-types -w @se-2/nextjs",
-    "fund": "node packages/hardhat/scripts/fund.js"
+    "fund": "node packages/hardhat/scripts/fund.js",
+    "test:ui": "node --test tests/registry.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0",
+    "prettier": "^3.8.3"
   }
 }
